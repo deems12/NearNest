@@ -1,0 +1,50 @@
+{
+  "base_url": "http://localhost:5173",
+  "unique_tests": 322,
+  "passed": 322,
+  "failed": 0,
+  "duration_sec": 78.12,
+  "groups": {
+    "admin_routes": {
+      "total": 24,
+      "passed": 24,
+      "failed": 0
+    },
+    "browser_api": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    "deep_links": {
+      "total": 72,
+      "passed": 72,
+      "failed": 0
+    },
+    "dom_interactive": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0
+    },
+    "fallback_security": {
+      "total": 30,
+      "passed": 30,
+      "failed": 0
+    },
+    "primary_routes": {
+      "total": 52,
+      "passed": 52,
+      "failed": 0
+    },
+    "responsive": {
+      "total": 64,
+      "passed": 64,
+      "failed": 0
+    },
+    "subcategories": {
+      "total": 31,
+      "passed": 31,
+      "failed": 0
+    }
+  },
+  "failures": []
+}

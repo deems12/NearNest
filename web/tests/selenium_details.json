@@ -1,0 +1,1934 @@
+[
+  {
+    "id": "SEL_ROUTE_landing_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_landing_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_landing_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_landing_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_dashboard_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_dashboard_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_dashboard_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_dashboard_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_explore_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_explore_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_explore_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_explore_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_nearby-shops_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_nearby-shops_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_nearby-shops_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_nearby-shops_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_marketplace_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_marketplace_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_marketplace_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_marketplace_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_register-shop_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_register-shop_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_register-shop_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_register-shop_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_seller_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_seller_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_seller_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_seller_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_place_osm_node_1_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_place_osm_node_1_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_place_osm_node_1_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_place_osm_node_1_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_auth_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_auth_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_auth_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_auth_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_favourites_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_favourites_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_favourites_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_favourites_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_assistant_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_assistant_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_assistant_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_assistant_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_profile_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_profile_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_profile_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_profile_shows_navbar",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_admin_mounts_root",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_admin_renders_text",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_admin_has_title",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ROUTE_admin_url_matches",
+    "group": "primary_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_health_status_ok",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_health_osm_provider",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_health_no_gmaps_key",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_health_firebase_configured",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_categories_total_8",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_cat_present_healthcare",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_cat_present_food",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_cat_present_shopping",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_cat_present_banking",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_cat_present_transportation",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_cat_present_education",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_cat_present_government",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_cat_present_local_services",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_unauth_401_api_favourites",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_unauth_401_api_admin_analytics",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_unauth_401_api_marketplace_owner_overview",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_unauth_401_api_admin_claims",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_unauth_401_api_shops_claims_mine",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_validation_422_api_nearby",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_API_validation_422_api_geocode",
+    "group": "browser_api",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_healthcare_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_healthcare_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_healthcare_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_food_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_food_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_food_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_shopping_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_shopping_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_shopping_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_banking_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_banking_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_banking_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_transportation_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_transportation_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_transportation_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_education_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_education_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_education_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_government_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_government_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_government_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_local_services_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_local_services_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_explore_local_services_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_healthcare_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_healthcare_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_healthcare_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_food_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_food_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_food_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_shopping_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_shopping_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_shopping_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_banking_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_banking_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_banking_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_transportation_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_transportation_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_transportation_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_education_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_education_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_education_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_government_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_government_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_government_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_local_services_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_local_services_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_nearby_shops_local_services_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_healthcare_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_healthcare_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_healthcare_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_food_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_food_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_food_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_shopping_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_shopping_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_shopping_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_banking_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_banking_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_banking_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_transportation_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_transportation_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_transportation_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_education_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_education_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_education_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_government_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_government_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_government_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_local_services_loads",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_local_services_keeps_param",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DEEP_marketplace_local_services_no_h_overflow",
+    "group": "deep_links",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_landing_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_landing_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_dashboard_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_dashboard_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_explore_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_explore_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_nearby_shops_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_nearby_shops_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_marketplace_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_marketplace_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_auth_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_auth_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_assistant_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_assistant_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_register_shop_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_desktop_register_shop_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_landing_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_landing_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_dashboard_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_dashboard_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_explore_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_explore_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_nearby_shops_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_nearby_shops_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_marketplace_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_marketplace_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_auth_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_auth_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_assistant_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_assistant_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_register_shop_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_laptop_register_shop_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_landing_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_landing_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_dashboard_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_dashboard_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_explore_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_explore_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_nearby_shops_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_nearby_shops_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_marketplace_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_marketplace_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_auth_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_auth_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_assistant_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_assistant_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_register_shop_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_tablet_register_shop_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_landing_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_landing_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_dashboard_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_dashboard_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_explore_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_explore_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_nearby_shops_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_nearby_shops_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_marketplace_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_marketplace_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_auth_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_auth_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_assistant_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_assistant_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_register_shop_ready",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_VP_mobile_register_shop_has_height",
+    "group": "responsive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_hospitals",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_clinics",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_pharmacies",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_diagnostics",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_restaurants",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_hotels",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_cafes",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_bakeries",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_grocery",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_supermarkets",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_malls",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_electronics",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_clothing",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_atms",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_banks",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_petrol_pumps",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_ev_charging",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_bus_stops",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_railway_stations",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_parking",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_schools",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_colleges",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_universities",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_libraries",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_police",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_gov_offices",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_post_offices",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_electricians",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_plumbers",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_mechanics",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SUBCAT_explore_mobile_repair",
+    "group": "subcategories",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_overview_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_overview_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_businesses_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_businesses_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_claims_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_claims_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_reviews_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_reviews_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_reports_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_reports_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_users_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_users_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_categories_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_categories_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_marketplace_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_marketplace_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_settings_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_settings_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_logs_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_logs_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_analytics_mounts",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_ADMIN_admin_analytics_renders_content",
+    "group": "admin_routes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_00",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_01",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_02",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_03",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_04",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_05",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_06",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_07",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_08",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_09",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_10",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_11",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_12",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_13",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_FALLBACK_unknown_14",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_00",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_01",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_02",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_03",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_04",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_05",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_06",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_07",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_08",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_09",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_10",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_11",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_12",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_13",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_xss_safe_14",
+    "group": "fallback_security",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_META_viewport_present",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_META_charset_present",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_META_html_element_present",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DOM_landing_has_links",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DOM_landing_has_buttons",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_INT_ctrl_k_opens_palette",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_INT_auth_has_inputs",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_INT_auth_has_buttons",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DASH_mentions_healthcare",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DASH_mentions_food",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DASH_mentions_shopping",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DASH_mentions_banking",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DASH_mentions_education",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DASH_mentions_government",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_INT_assistant_has_input",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_INT_assistant_has_buttons",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_INT_register_shop_renders",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_INT_dark_mode_class_toggle",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DOM_stylesheets_loaded",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_DOM_no_vite_error_overlay",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_LINK_valid_brand_link",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_LINK_valid_explore_link",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_LINK_valid_nav_link_1",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_LINK_valid_nav_link_2",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_LINK_valid_nav_link_3",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_LINK_valid_nav_link_4",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_LINK_valid_nav_link_5",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_LINK_valid_nav_link_6",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "id": "SEL_SEC_zero_google_maps_scripts",
+    "group": "dom_interactive",
+    "passed": true,
+    "detail": ""
+  }
+]
