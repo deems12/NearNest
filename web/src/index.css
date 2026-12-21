@@ -1,0 +1,229 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #F7F7F5;
+  --bg-tray: #EEEEEA;
+  --bg-card: #FFFFFF;
+  --border-subtle: rgba(0, 0, 0, 0.07);
+  --border-medium: rgba(0, 0, 0, 0.13);
+  --text-primary: #141416;
+  --text-secondary: #5C5C58;
+  --text-muted: #8B8B87;
+  --signal-primary: #2563EB;
+  --signal-hover: #1D4ED8;
+  --signal-teal: #14B8A6;
+  --r-card: 28px;
+  --r-sheet: 24px;
+  --r-panel: 18px;
+  --r-tile: 14px;
+  --r-row: 12px;
+}
+
+.dark {
+  --bg-app: #09090B;
+  --bg-tray: #0F0F12;
+  --bg-card: #141417;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --text-primary: #F4F4F5;
+  --text-secondary: #9095A2;
+  --text-muted: #5A6070;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.65);
+    outline-offset: 2px;
+  }
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+.nn-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 20px -4px rgba(0, 0, 0, 0.045);
+}
+
+.dark .nn-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.nn-section-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Specular diagonal shimmer for loading / AI thinking states */
+@keyframes nn-shimmer {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
+}
+
+.nn-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(0, 0, 0, 0.04) 25%,
+    rgba(0, 0, 0, 0.09) 50%,
+    rgba(0, 0, 0, 0.04) 75%
+  );
+  background-size: 220% 100%;
+  animation: nn-shimmer 1.6s ease-in-out infinite;
+}
+
+.dark .nn-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 220% 100%;
+}
+
+/* Leaflet popup polish */
+.nearnest-popup .leaflet-popup-content-wrapper {
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.22);
+  padding: 2px;
+}
+
+.nearnest-popup .leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.84) contrast(1.06) saturate(0.88);
+}
+
+.dark .nearnest-popup .leaflet-popup-content-wrapper,
+.dark .nearnest-popup .leaflet-popup-tip {
+  background-color: #141417;
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Radar pulse ring for live user GPS location */
+.nn-user-pulse {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.25);
+  animation: nn-pulse 2s ease-out infinite;
+}
+
+/* Directional navigation arrow shown during active live navigation */
+.nn-nav-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.18);
+  border: 2px solid rgba(37, 99, 235, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nn-nav-arrow-inner {
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 18px solid #2563eb;
+  transform: translateY(-1px);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes nn-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+  70% { box-shadow: 0 0 0 18px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.nn-radar-ring {
+  animation: nn-radar 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes nn-radar {
+  0% { transform: scale(0.65); opacity: 0.7; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.nn-marker-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px 9999px 9999px 0;
+  transform: rotate(-45deg);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nn-marker-pin > span {
+  transform: rotate(45deg);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.nn-marker-pin:hover,
+.nn-marker-pin.is-active {
+  transform: rotate(-45deg) scale(1.18);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nn-shimmer,
+  .nn-user-pulse,
+  .nn-radar-ring {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

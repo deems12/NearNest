@@ -1,0 +1,30 @@
+# Environment files & secrets
+.env
+**/.env
+.env.local
+**/.env.local
+.env.*.local
+!**/.env.example
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Build artifacts & large binaries
+*.apk
+*.aab
+
+# Node / Web
+web/node_modules/
+web/dist/
+
+# Python
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.packages
+mobile/.flutter-plugins*

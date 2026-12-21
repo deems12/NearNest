@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "722865780334",
+    "firebase_url": "https://nearnest-b9b7f-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "nearnest-b9b7f",
+    "storage_bucket": "nearnest-b9b7f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:722865780334:android:3530937161466fe8b1987f",
+        "android_client_info": {
+          "package_name": "app.nearnest.nearnest_mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "722865780334-gsvtco8140hlhv80e9mhbrh5nmfbdptf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.nearnest.nearnest_mobile",
+            "certificate_hash": "966726758ff4d25ff8067bb52f6c35ab6b6a3e30"
+          }
+        },
+        {
+          "client_id": "722865780334-oeija32o6cmolg8khd7nbus0ufdkjq9n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYpvgpys1hRHaoMFv9RVocnybP39CL5nE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "722865780334-oeija32o6cmolg8khd7nbus0ufdkjq9n.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "722865780334-3t2r4opelca069bedq23qvgbn3eh3s0e.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "app.nearnest.nearnestMobile"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

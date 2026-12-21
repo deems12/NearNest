@@ -1,0 +1,211 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        (exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.active != false)
+      );
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && (!('role' in request.resource.data) || request.resource.data.role in ['user', 'customer']);
+      allow update: if isOwner(userId) && request.resource.data.role == resource.data.role;
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // Manually verified businesses (geohash-indexed)
+    // Only approved active businesses are publicly visible; owners can edit safe fields of their own claimed shop.
+    match /businesses/{businessId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.ownerUid == request.auth.uid)
+        || (resource.data.status in ['approved', 'active']);
+      allow create: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.approvalStatus == 'pending'
+        && request.resource.data.verified == false
+      );
+      allow delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status != 'suspended'
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.approvalStatus == resource.data.approvalStatus
+      );
+    }
+
+    // Categories metadata
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // User-submitted reviews (never invented for OSM places)
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+      allow update, delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // User favourites & custom collections
+    match /favourites/{favId} {
+      allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Search history (private per user, readable by admin for aggregate analytics)
+    match /searchHistory/{docId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    // Incorrect info & moderation reports
+    match /reports/{reportId} {
+      allow create: if isSignedIn() && request.resource.data.reportedBy == request.auth.uid;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Business owners linkage
+    match /businessOwners/{ownerId} {
+      allow read: if isOwner(ownerId) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Ownership claims submitted for discovered OpenStreetMap shops
+    match /businessClaims/{claimId} {
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin registry (only manageable via Admin SDK or existing super-admins)
+    match /adminUsers/{adminId} {
+      allow read: if isOwner(adminId) || isAdmin();
+      allow write: if false;
+    }
+
+    // Global application settings
+    match /appSettings/{settingId} {
+      allow read: if settingId == 'public' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Helper: checks if a parent business is publicly approved
+    function isParentBusinessApproved(businessId) {
+      return exists(/databases/$(database)/documents/businesses/$(businessId))
+        && (get(/databases/$(database)/documents/businesses/$(businessId)).data.status == 'approved'
+            || (get(/databases/$(database)/documents/businesses/$(businessId)).data.status == 'active'
+                && get(/databases/$(database)/documents/businesses/$(businessId)).data.approvalStatus == 'approved'));
+    }
+
+    // Marketplace products (public when product status is approved)
+    match /products/{productId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.ownerUid == request.auth.uid)
+        || (resource.data.status == 'approved');
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status in ['draft', 'pending'];
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.status in ['draft', 'pending']
+      );
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    // Marketplace local services (public when service status is approved)
+    match /services/{serviceId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.ownerUid == request.auth.uid)
+        || (resource.data.status == 'approved');
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status in ['draft', 'pending'];
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.status in ['draft', 'pending']
+      );
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    // Pending revision collections (non-destructive updates for approved records)
+    match /businessUpdates/{updateId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    match /productUpdates/{updateId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    match /serviceUpdates/{updateId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    // Unified admin approval queue
+    match /approvalRequests/{requestId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    // Customer enquiries sent to shop owners
+    match /enquiries/{enquiryId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && (resource.data.ownerUid == request.auth.uid || resource.data.customerUid == request.auth.uid));
+      allow create: if isSignedIn() && request.resource.data.customerUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // Immutable admin audit log
+    match /adminActivityLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false; // Written exclusively by FastAPI Firebase Admin SDK
+    }
+  }
+}
