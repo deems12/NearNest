@@ -32,10 +32,21 @@ jobs:
       - name: Install backend dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt openpyxl
 
-      - name: Run pytest unit suite (421+ tests)
-        run: pytest -q --tb=short
+      - name: Run pytest unit suite & build Excel report
+        run: |
+          pytest --collect-only -q > ../test_reports_backend_unit.txt
+          pytest -q --tb=short
+          python ../test_reports/generate_excel_reports.py --only backend-unit
+
+      - name: Upload Backend Unit Excel Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 01_Backend_Unit_Tests.xlsx
+          path: test_reports/01_Backend_Unit_Tests.xlsx
+          archive: false
 
   backend-load:
     name: Backend Load Tests (320 scenarios)
@@ -58,7 +69,7 @@ jobs:
       - name: Install backend dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt openpyxl
 
       - name: Start FastAPI server & execute load tests
         run: |
@@ -71,23 +82,20 @@ jobs:
           python tests/load_test.py
           TEST_EXIT=$?
           kill $SERVER_PID || true
+          python ../test_reports/generate_excel_reports.py --only backend-load
           exit $TEST_EXIT
 
-      - name: Upload load test reports
+      - name: Upload Backend Load Excel Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: backend-load-reports
-          path: |
-            backend/tests/load_test_report.json
-            backend/tests/load_test_details.json
+          name: 02_Backend_Load_Tests.xlsx
+          path: test_reports/02_Backend_Load_Tests.xlsx
+          archive: false
 
   web-unit-build:
     name: Web Unit Tests & Production Build
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -99,14 +107,31 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      - name: Install web dependencies
-        run: npm ci
+      - name: Set up Python 3.13 for Excel export
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
 
-      - name: Run Node.js unit tests (396+ tests)
-        run: node --test tests/web_unit.test.mjs
+      - name: Install dependencies
+        run: |
+          npm --prefix web ci
+          pip install openpyxl
+
+      - name: Run Node.js unit tests & build Excel report
+        run: |
+          node --test --test-reporter=spec web/tests/web_unit.test.mjs | tee test_reports_web_unit.txt
+          python test_reports/generate_excel_reports.py --only web-unit
 
       - name: Build production bundle
-        run: npm run build
+        run: npm --prefix web run build
+
+      - name: Upload Web Unit Excel Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 03_Web_Unit_Tests.xlsx
+          path: test_reports/03_Web_Unit_Tests.xlsx
+          archive: false
 
   web-selenium-e2e:
     name: Web Selenium E2E Tests (Chrome)
@@ -133,10 +158,10 @@ jobs:
 
       - name: Install Python & Web dependencies
         run: |
-          pip install -r backend/requirements.txt selenium
+          pip install -r backend/requirements.txt selenium openpyxl
           npm --prefix web ci
 
-      - name: Start servers & run Selenium E2E (322+ tests)
+      - name: Start servers, run Selenium E2E & build Excel report
         env:
           CI_ALLOW_UNCONFIGURED_FIREBASE: "true"
         run: |
@@ -151,16 +176,16 @@ jobs:
           python web/tests/selenium_e2e.py
           TEST_EXIT=$?
           kill $WEB_PID $API_PID || true
+          python test_reports/generate_excel_reports.py --only selenium
           exit $TEST_EXIT
 
-      - name: Upload Selenium E2E reports
+      - name: Upload Selenium E2E Excel Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: selenium-e2e-reports
-          path: |
-            web/tests/selenium_report.json
-            web/tests/selenium_details.json
+          name: 04_Web_Selenium_E2E_Tests.xlsx
+          path: test_reports/04_Web_Selenium_E2E_Tests.xlsx
+          archive: false
 
   mobile-unit-and-appium-check:
     name: Mobile Flutter Tests & Appium Collection
@@ -175,32 +200,68 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Run Flutter unit & widget tests (334+ tests)
-        working-directory: mobile
-        run: |
-          flutter pub get
-          flutter test --reporter=expanded
-
-      - name: Set up Python 3.13 for Appium check
+      - name: Set up Python 3.13 for Appium & Excel export
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
 
-      - name: Verify Appium test suite collection (317+ unique tests)
+      - name: Run Flutter unit & widget tests & build Excel report
         run: |
-          pip install pytest Appium-Python-Client
-          pytest mobile/tests_appium/test_appium_nearnest.py --collect-only -q
+          pip install pytest Appium-Python-Client openpyxl
+          (cd mobile && flutter pub get && flutter test -r json > ../test_reports_mobile_unit.jsonl)
+          python test_reports/generate_excel_reports.py --only mobile-unit
+
+      - name: Verify Appium test suite collection & build Excel report
+        run: |
+          pytest mobile/tests_appium/test_appium_nearnest.py --collect-only -q > test_reports_appium.txt
+          cat test_reports_appium.txt | tail -n 3
+          python test_reports/generate_excel_reports.py --only appium
+
+      - name: Upload Mobile Unit Excel Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 05_Mobile_Unit_Widget_Tests.xlsx
+          path: test_reports/05_Mobile_Unit_Widget_Tests.xlsx
+          archive: false
+
+      - name: Upload Mobile Appium Excel Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 06_Mobile_Appium_E2E_Tests.xlsx
+          path: test_reports/06_Mobile_Appium_E2E_Tests.xlsx
+          archive: false
 
   publish-excel-reports:
-    name: Upload QA Excel Reports
+    name: Build & Upload Master QA Excel Report
     runs-on: ubuntu-latest
     needs: [backend-load, web-selenium-e2e, mobile-unit-and-appium-check]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Upload Excel test workbooks
-        uses: actions/upload-artifact@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
         with:
-          name: nearnest-excel-test-reports
-          path: test_reports/*.xlsx
+          python-version: "3.13"
+
+      - name: Install openpyxl
+        run: pip install openpyxl
+
+      - name: Download all 6 fresh Excel suite reports
+        uses: actions/download-artifact@v8
+        with:
+          pattern: "*_Tests.xlsx"
+          path: downloaded_xlsx
+          merge-multiple: true
+
+      - name: Merge all 6 Excel sheets into Master Report
+        run: python test_reports/generate_excel_reports.py --only merge-master --xlsx-dir downloaded_xlsx
+
+      - name: Upload Master Excel Test Report
+        uses: actions/upload-artifact@v7
+        with:
+          name: NearNest_Master_Test_Report.xlsx
+          path: test_reports/NearNest_Master_Test_Report.xlsx
+          archive: false

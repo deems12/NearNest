@@ -12,19 +12,21 @@ Creates:
 
 from __future__ import annotations
 
+import argparse
+import copy
 import json
 import re
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.chart import BarChart, PieChart, Reference
 from openpyxl.chart.label import DataLabelList
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-ROOT = Path(r"C:\Users\dheem\OneDrive\Documents\NearNest")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "test_reports"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -892,7 +894,184 @@ def save_single_workbook(path: Path, builder_fn) -> None:
     wb.save(path)
 
 
+def copy_sheet(src_ws, dst_wb: Workbook, title: str) -> None:
+    """Copy cell values, styles, widths, row heights, merges, and autofilter from src_ws into dst_wb."""
+    dst_ws = dst_wb.create_sheet(title=title)
+    dst_ws.sheet_properties.tabColor = src_ws.sheet_properties.tabColor
+    dst_ws.views.sheetView[0].showGridLines = src_ws.views.sheetView[0].showGridLines
+    for col_letter, dim in src_ws.column_dimensions.items():
+        if dim.width is not None:
+            dst_ws.column_dimensions[col_letter].width = dim.width
+    for row_idx, dim in src_ws.row_dimensions.items():
+        if dim.height is not None:
+            dst_ws.row_dimensions[row_idx].height = dim.height
+    for row in src_ws.iter_rows():
+        for cell in row:
+            new_cell = dst_ws.cell(row=cell.row, column=cell.column, value=cell.value)
+            if cell.has_style:
+                new_cell.font = copy.copy(cell.font)
+                new_cell.fill = copy.copy(cell.fill)
+                new_cell.border = copy.copy(cell.border)
+                new_cell.alignment = copy.copy(cell.alignment)
+                new_cell.number_format = cell.number_format
+    for merged in src_ws.merged_cells.ranges:
+        dst_ws.merge_cells(str(merged))
+    if src_ws.auto_filter and src_ws.auto_filter.ref:
+        dst_ws.auto_filter.ref = src_ws.auto_filter.ref
+    if src_ws.freeze_panes:
+        dst_ws.freeze_panes = src_ws.freeze_panes
+    configure_print(dst_ws, landscape=True)
+
+
+def _compute_load_groups_from_sheet(ws) -> Dict[str, Any]:
+    """Reconstruct load test group summary directly from 02_Backend_Load_Tests.xlsx."""
+    import statistics
+
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for row in ws.iter_rows(min_row=8, values_only=True):
+        if not row or row[1] is None:
+            continue
+        g = str(row[2])
+        groups.setdefault(g, []).append({
+            "requests": int(row[6] or 0),
+            "rps": float(row[7] or 0.0),
+            "p50_ms": float(row[8] or 0.0),
+            "p95_ms": float(row[9] or 0.0),
+            "passed": str(row[13]).upper() == "PASS",
+        })
+    summary: Dict[str, Any] = {}
+    for gname in sorted(groups.keys()):
+        items = groups[gname]
+        summary[gname] = {
+            "scenarios": len(items),
+            "passed": sum(1 for x in items if x["passed"]),
+            "total_requests": sum(x["requests"] for x in items),
+            "avg_rps": round(statistics.mean(x["rps"] for x in items), 1),
+            "median_p50_ms": round(statistics.median(x["p50_ms"] for x in items), 2),
+            "max_p95_ms": round(max(x["p95_ms"] for x in items), 2),
+        }
+    return {"groups": summary}
+
+
+def _count_status_in_sheet(ws, status_col_1based: int, header_row: int = 7) -> Tuple[int, int, int, int]:
+    total = passed = failed = executed = 0
+    for row in ws.iter_rows(min_row=header_row + 1, values_only=True):
+        if not row or row[1] is None:
+            continue
+        st = str(row[status_col_1based - 1] or "").upper()
+        total += 1
+        if st == "PASS":
+            executed += 1
+            passed += 1
+        elif st == "FAIL":
+            executed += 1
+            failed += 1
+    return total, executed, passed, failed
+
+
+def merge_master_from_xlsx(xlsx_dir: Path) -> None:
+    """Combine the 6 individual suite .xlsx files into NearNest_Master_Test_Report.xlsx."""
+    spec = [
+        ("01_Backend_Unit_Tests.xlsx", "Backend Unit", 7),
+        ("02_Backend_Load_Tests.xlsx", "Backend Load", 14),
+        ("03_Web_Unit_Tests.xlsx", "Web Unit", 7),
+        ("04_Web_Selenium_E2E_Tests.xlsx", "Web Selenium E2E", 6),
+        ("05_Mobile_Unit_Widget_Tests.xlsx", "Mobile Unit & Widget", 7),
+        ("06_Mobile_Appium_E2E_Tests.xlsx", "Mobile Appium E2E", 6),
+    ]
+    loaded: List[Tuple[str, Any, Tuple[int, int, int, int]]] = []
+    counts: Dict[str, Tuple[int, int, int, int, str, str]] = {}
+    load_report: Dict[str, Any] = {"groups": {}}
+
+    for fname, sheet_title, st_col in spec:
+        fp = xlsx_dir / fname
+        if not fp.exists():
+            continue
+        wb_in = load_workbook(fp)
+        ws_in = wb_in.active
+        t, e, p, f = _count_status_in_sheet(ws_in, st_col)
+        counts[sheet_title] = (t, e, p, f, "PENDING DEVICE" if e == 0 else ("PASS" if f == 0 else "FAIL"), sheet_title)
+        if sheet_title == "Backend Load":
+            load_report = _compute_load_groups_from_sheet(ws_in)
+        loaded.append((sheet_title, ws_in, (t, e, p, f)))
+
+    master_wb = Workbook()
+    build_executive_summary(master_wb, counts, load_report)
+    for sheet_title, ws_in, _ in loaded:
+        copy_sheet(ws_in, master_wb, sheet_title)
+
+    master_path = OUT_DIR / "NearNest_Master_Test_Report.xlsx"
+    master_wb.save(master_path)
+    print(json.dumps({
+        "master_report": str(master_path),
+        "suites_merged": [x[0] for x in loaded],
+        "total_unique_cases": sum(v[0] for v in counts.values()),
+    }, indent=2))
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate NearNest Excel QA reports.")
+    parser.add_argument(
+        "--only",
+        choices=["backend-unit", "backend-load", "web-unit", "selenium", "mobile-unit", "appium", "merge-master", "all"],
+        default="all",
+    )
+    parser.add_argument("--input", default="", help="Optional input file path for --only mode")
+    parser.add_argument("--xlsx-dir", default=str(OUT_DIR), help="Directory containing the 6 .xlsx files for --only merge-master")
+    args = parser.parse_args()
+
+    if args.only == "backend-unit":
+        src = Path(args.input) if args.input else ROOT / "test_reports_backend_unit.txt"
+        items = parse_pytest_list(src)
+        out = OUT_DIR / "01_Backend_Unit_Tests.xlsx"
+        save_single_workbook(out, lambda w: build_backend_unit_sheet(w, items))
+        print(f"Created {out} ({len(items)} tests)")
+        return
+
+    if args.only == "backend-load":
+        load_report = json.loads((ROOT / "backend/tests/load_test_report.json").read_text(encoding="utf-8"))
+        load_details = json.loads((ROOT / "backend/tests/load_test_details.json").read_text(encoding="utf-8"))
+        out = OUT_DIR / "02_Backend_Load_Tests.xlsx"
+        save_single_workbook(out, lambda w: build_backend_load_sheet(w, load_details, load_report))
+        print(f"Created {out} ({len(load_details)} scenarios)")
+        return
+
+    if args.only == "web-unit":
+        src = Path(args.input) if args.input else ROOT / "test_reports_web_unit.txt"
+        items = parse_web_unit_list(src)
+        out = OUT_DIR / "03_Web_Unit_Tests.xlsx"
+        save_single_workbook(out, lambda w: build_web_unit_sheet(w, items))
+        print(f"Created {out} ({len(items)} tests)")
+        return
+
+    if args.only == "selenium":
+        sel_report = json.loads((ROOT / "web/tests/selenium_report.json").read_text(encoding="utf-8"))
+        sel_details = json.loads((ROOT / "web/tests/selenium_details.json").read_text(encoding="utf-8"))
+        out = OUT_DIR / "04_Web_Selenium_E2E_Tests.xlsx"
+        save_single_workbook(out, lambda w: build_selenium_sheet(w, sel_details, sel_report))
+        print(f"Created {out} ({len(sel_details)} tests)")
+        return
+
+    if args.only == "mobile-unit":
+        src = Path(args.input) if args.input else ROOT / "test_reports_mobile_unit.jsonl"
+        items = parse_flutter_list(src)
+        out = OUT_DIR / "05_Mobile_Unit_Widget_Tests.xlsx"
+        save_single_workbook(out, lambda w: build_mobile_unit_sheet(w, items))
+        print(f"Created {out} ({len(items)} tests)")
+        return
+
+    if args.only == "appium":
+        src = Path(args.input) if args.input else ROOT / "test_reports_appium.txt"
+        items = parse_appium_list(src)
+        out = OUT_DIR / "06_Mobile_Appium_E2E_Tests.xlsx"
+        save_single_workbook(out, lambda w: build_appium_sheet(w, items))
+        print(f"Created {out} ({len(items)} tests)")
+        return
+
+    if args.only == "merge-master":
+        merge_master_from_xlsx(Path(args.xlsx_dir))
+        return
+
     backend_unit = parse_pytest_list(ROOT / "test_reports_backend_unit.txt")
     web_unit = parse_web_unit_list(ROOT / "test_reports_web_unit.txt")
     mobile_unit = parse_flutter_list(ROOT / "test_reports_mobile_unit.jsonl")
