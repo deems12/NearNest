@@ -60,6 +60,23 @@ export default function AuthPage() {
     setMessage(null);
   };
 
+  const formatAuthError = (err, fallback) => {
+    const code = err?.code || '';
+    if (code === 'auth/unauthorized-domain') {
+      return `This domain (${window.location.hostname}) is not authorized in Firebase Auth. Add it under Firebase Console → Authentication → Settings → Authorized domains.`;
+    }
+    if (code === 'auth/operation-not-allowed') {
+      return 'Google Sign-In is disabled in Firebase Console. Enable it under Authentication → Sign-in method → Google.';
+    }
+    if (code === 'auth/internal-error') {
+      return 'Google Sign-In returned an internal error. Verify in Firebase Console (nearnest-b9b7f) that Google provider is enabled with a support email, and that this domain is in Authorized domains. Also check browser popup/ad-blocker extensions.';
+    }
+    if (code === 'auth/popup-closed-by-user') {
+      return 'Sign-in popup was closed before completing.';
+    }
+    return err?.message || fallback;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
@@ -77,7 +94,7 @@ export default function AuthPage() {
         setMessage('Password reset email sent. Please check your inbox.');
       }
     } catch (err) {
-      setError(err.message || 'Authentication error.');
+      setError(formatAuthError(err, 'Authentication error.'));
     } finally {
       setBusy(false);
     }
@@ -87,10 +104,10 @@ export default function AuthPage() {
     setError(null);
     setBusy(true);
     try {
-      await loginGoogle();
-      navigate('/dashboard');
+      const user = await loginGoogle();
+      if (user) navigate('/dashboard');
     } catch (err) {
-      setError(err.message || 'Google sign-in failed.');
+      setError(formatAuthError(err, 'Google sign-in failed.'));
     } finally {
       setBusy(false);
     }

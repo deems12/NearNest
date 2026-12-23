@@ -29,6 +29,7 @@ if (isFirebaseConfigured) {
   db = getFirestore(app);
   storage = getStorage(app);
   googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({ prompt: 'select_account' });
 }
 
 export async function getMessagingInstance() {

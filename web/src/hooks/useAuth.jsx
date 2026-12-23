@@ -2,12 +2,14 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   deleteUser,
+  getRedirectResult,
   onAuthStateChanged,
   RecaptchaVerifier,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPhoneNumber,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
 } from 'firebase/auth';
@@ -29,6 +31,10 @@ export function AuthProvider({ children }) {
       setLoading(false);
       return;
     }
+    // Complete redirect sign-in if fallback was triggered
+    getRedirectResult(auth).catch(() => {
+      /* errors are surfaced on the Auth page when applicable */
+    });
     const unsub = onAuthStateChanged(auth, async (fbUser) => {
       setUser(fbUser);
       if (fbUser) {
@@ -111,8 +117,16 @@ export function AuthProvider({ children }) {
 
   const loginGoogle = async () => {
     ensureConfigured();
-    const cred = await signInWithPopup(auth, googleProvider);
-    return cred.user;
+    try {
+      const cred = await signInWithPopup(auth, googleProvider);
+      return cred.user;
+    } catch (err) {
+      if (err?.code === 'auth/popup-blocked') {
+        await signInWithRedirect(auth, googleProvider);
+        return null;
+      }
+      throw err;
+    }
   };
 
   const setupRecaptcha = (elementId) => {
