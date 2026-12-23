@@ -2,6 +2,12 @@
 
 **Tagline:** *Discover Everything Around You.*
 
+[![Live Website](https://img.shields.io/badge/Live_Website-deems12.github.io%2FNearNest-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://deems12.github.io/NearNest/)
+[![CI Tests](https://github.com/deems12/NearNest/actions/workflows/ci.yml/badge.svg)](https://github.com/deems12/NearNest/actions)
+
+### 🌐 Live Website
+**[Open NearNest Web App → https://deems12.github.io/NearNest/](https://deems12.github.io/NearNest/)**
+
 NearNest is a complete, modern, responsive location-based resource discovery platform built **without Google Maps API keys**. It combines OpenStreetMap tiles, Nominatim geocoding, Overpass API nearby discovery, and OSRM route directions with Firebase Authentication/Firestore and a Python FastAPI backend across:
 
 1. **React Website** (`web/`) — Vite, Tailwind CSS, React Router, Lucide React, Framer Motion, React Leaflet
@@ -186,5 +192,3 @@ Required platform permissions:
 ## License & Attribution
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Geocoding powered by Nominatim, nearby POI discovery powered by Overpass API, and routing powered by OSRM.
-#   N e a r N e s t  
- 
