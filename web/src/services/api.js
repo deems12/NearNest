@@ -1,4 +1,5 @@
-import { auth } from '../firebase/config';
+import { auth, isFirebaseConfigured } from '../firebase/config';
+import { fsCore, isStaticNoBackendHost, withBackendFallback } from './firestoreFallback';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
 
@@ -14,6 +15,11 @@ async function getAuthHeaders() {
 }
 
 export async function apiRequest(path, options = {}) {
+  if (isStaticNoBackendHost()) {
+    const err = new Error('Static deployment mode (no FastAPI backend configured).');
+    err.status = 404;
+    throw err;
+  }
   const authHeaders = await getAuthHeaders();
   const res = await fetch(`${API_BASE}${path}`, {
     ...options,
@@ -40,7 +46,11 @@ export async function apiRequest(path, options = {}) {
 }
 
 export const api = {
-  health: () => apiRequest('/api/health'),
+  health: () =>
+    withBackendFallback(
+      () => apiRequest('/api/health'),
+      () => ({ status: 'ok', service: 'NearNest Static Web', firebaseConfigured: isFirebaseConfigured, mapProvider: { type: 'openstreetmap', googleMapsApiKeyRequired: false } })
+    ),
   categories: () => apiRequest('/api/categories'),
   nearby: ({ lat, lon, radius = 5, category = 'all', subcategory, sort = 'nearest', hasHours = false, limit = 60 }) => {
     const params = new URLSearchParams({
@@ -60,7 +70,7 @@ export const api = {
     if (category && category !== 'all') params.set('category', category);
     return apiRequest(`/api/search?${params.toString()}`);
   },
-  business: (id) => apiRequest(`/api/businesses/${encodeURIComponent(id)}`),
+  business: (id) => withBackendFallback(() => apiRequest(`/api/businesses/${encodeURIComponent(id)}`), () => fsCore.business(id)),
   geocode: (q, limit = 6) => apiRequest(`/api/geocode?q=${encodeURIComponent(q)}&limit=${limit}`),
   reverseGeocode: (lat, lon) => apiRequest(`/api/reverse-geocode?lat=${lat}&lon=${lon}`),
   directions: ({ startLat, startLon, endLat, endLon, profile = 'driving' }) =>
@@ -73,25 +83,28 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ query, lat, lon, radiusKm }),
     }),
-  createReview: (payload) => apiRequest('/api/reviews', { method: 'POST', body: JSON.stringify(payload) }),
-  updateReview: (id, payload) => apiRequest(`/api/reviews/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
-  deleteReview: (id) => apiRequest(`/api/reviews/${id}`, { method: 'DELETE' }),
+  createReview: (payload) => withBackendFallback(() => apiRequest('/api/reviews', { method: 'POST', body: JSON.stringify(payload) }), () => fsCore.createReview(payload)),
+  updateReview: (id, payload) => withBackendFallback(() => apiRequest(`/api/reviews/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }), () => fsCore.updateReview(id, payload)),
+  deleteReview: (id) => withBackendFallback(() => apiRequest(`/api/reviews/${id}`, { method: 'DELETE' }), () => fsCore.deleteReview(id)),
   listFavourites: (collection) =>
-    apiRequest(`/api/favourites${collection ? `?collection=${encodeURIComponent(collection)}` : ''}`),
-  addFavourite: (payload) => apiRequest('/api/favourites', { method: 'POST', body: JSON.stringify(payload) }),
-  removeFavourite: (id) => apiRequest(`/api/favourites/${encodeURIComponent(id)}`, { method: 'DELETE' }),
-  submitReport: (payload) => apiRequest('/api/reports', { method: 'POST', body: JSON.stringify(payload) }),
+    withBackendFallback(
+      () => apiRequest(`/api/favourites${collection ? `?collection=${encodeURIComponent(collection)}` : ''}`),
+      () => fsCore.listFavourites(collection)
+    ),
+  addFavourite: (payload) => withBackendFallback(() => apiRequest('/api/favourites', { method: 'POST', body: JSON.stringify(payload) }), () => fsCore.addFavourite(payload)),
+  removeFavourite: (id) => withBackendFallback(() => apiRequest(`/api/favourites/${encodeURIComponent(id)}`, { method: 'DELETE' }), () => fsCore.removeFavourite(id)),
+  submitReport: (payload) => withBackendFallback(() => apiRequest('/api/reports', { method: 'POST', body: JSON.stringify(payload) }), () => fsCore.submitReport(payload)),
   // Admin
-  adminAnalytics: () => apiRequest('/api/admin/analytics'),
-  adminUsers: () => apiRequest('/api/admin/users'),
-  adminBusinesses: () => apiRequest('/api/admin/businesses'),
-  adminCreateBusiness: (payload) => apiRequest('/api/admin/businesses', { method: 'POST', body: JSON.stringify(payload) }),
-  adminUpdateBusiness: (id, payload) => apiRequest(`/api/admin/businesses/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
-  adminDeleteBusiness: (id) => apiRequest(`/api/admin/businesses/${id}`, { method: 'DELETE' }),
-  adminReviews: () => apiRequest('/api/admin/reviews'),
-  adminModerateReview: (id, status) => apiRequest(`/api/admin/reviews/${id}/status?status=${status}`, { method: 'PATCH' }),
-  adminReports: () => apiRequest('/api/admin/reports'),
-  adminResolveReport: (id) => apiRequest(`/api/admin/reports/${id}/resolve`, { method: 'PATCH' }),
-  adminGetSettings: () => apiRequest('/api/admin/settings'),
-  adminSaveSettings: (payload) => apiRequest('/api/admin/settings', { method: 'PUT', body: JSON.stringify(payload) }),
+  adminAnalytics: () => withBackendFallback(() => apiRequest('/api/admin/analytics'), () => fsCore.adminAnalytics()),
+  adminUsers: () => withBackendFallback(() => apiRequest('/api/admin/users'), () => fsCore.adminUsers()),
+  adminBusinesses: () => withBackendFallback(() => apiRequest('/api/admin/businesses'), () => fsCore.adminBusinesses()),
+  adminCreateBusiness: (payload) => withBackendFallback(() => apiRequest('/api/admin/businesses', { method: 'POST', body: JSON.stringify(payload) }), () => fsCore.adminCreateBusiness(payload)),
+  adminUpdateBusiness: (id, payload) => withBackendFallback(() => apiRequest(`/api/admin/businesses/${id}`, { method: 'PUT', body: JSON.stringify(payload) }), () => fsCore.adminUpdateBusiness(id, payload)),
+  adminDeleteBusiness: (id) => withBackendFallback(() => apiRequest(`/api/admin/businesses/${id}`, { method: 'DELETE' }), () => fsCore.adminDeleteBusiness(id)),
+  adminReviews: () => withBackendFallback(() => apiRequest('/api/admin/reviews'), () => fsCore.adminReviews()),
+  adminModerateReview: (id, status) => withBackendFallback(() => apiRequest(`/api/admin/reviews/${id}/status?status=${status}`, { method: 'PATCH' }), () => fsCore.adminModerateReview(id, status)),
+  adminReports: () => withBackendFallback(() => apiRequest('/api/admin/reports'), () => fsCore.adminReports()),
+  adminResolveReport: (id) => withBackendFallback(() => apiRequest(`/api/admin/reports/${id}/resolve`, { method: 'PATCH' }), () => fsCore.adminResolveReport(id)),
+  adminGetSettings: () => withBackendFallback(() => apiRequest('/api/admin/settings'), () => fsCore.adminGetSettings()),
+  adminSaveSettings: (payload) => withBackendFallback(() => apiRequest('/api/admin/settings', { method: 'PUT', body: JSON.stringify(payload) }), () => fsCore.adminSaveSettings(payload)),
 };

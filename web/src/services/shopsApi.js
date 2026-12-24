@@ -7,6 +7,7 @@
  */
 import { apiRequest } from './api';
 import { fetchNearbyPlaces, haversineKm, MAP_CONFIG } from '../maps/mapProvider';
+import { fsShops, withBackendFallback } from './firestoreFallback';
 
 const SHOP_CACHE = new Map();
 const LAST_FETCH_TS = { overpass: 0 };
@@ -203,13 +204,19 @@ export async function discoverNearbyShops({
 }
 
 export const shopsApi = {
-  submitClaim: (payload) => apiRequest('/api/shops/claims', { method: 'POST', body: JSON.stringify(payload) }),
-  myClaims: () => apiRequest('/api/shops/claims/mine'),
-  myOwnedBusinesses: () => apiRequest('/api/shops/owner/businesses'),
-  updateOwnedBusiness: (id, payload) => apiRequest(`/api/shops/owner/businesses/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
-  adminListClaims: () => apiRequest('/api/admin/claims'),
+  submitClaim: (payload) => withBackendFallback(() => apiRequest('/api/shops/claims', { method: 'POST', body: JSON.stringify(payload) }), () => fsShops.submitClaim(payload)),
+  myClaims: () => withBackendFallback(() => apiRequest('/api/shops/claims/mine'), () => fsShops.myClaims()),
+  myOwnedBusinesses: () => withBackendFallback(() => apiRequest('/api/shops/owner/businesses'), () => fsShops.myOwnedBusinesses()),
+  updateOwnedBusiness: (id, payload) => withBackendFallback(() => apiRequest(`/api/shops/owner/businesses/${id}`, { method: 'PUT', body: JSON.stringify(payload) }), () => fsShops.updateOwnedBusiness(id, payload)),
+  adminListClaims: () => withBackendFallback(() => apiRequest('/api/admin/claims'), () => fsShops.adminListClaims()),
   adminReviewClaim: (id, decision, adminNote = '') =>
-    apiRequest(`/api/admin/claims/${id}/review`, { method: 'PATCH', body: JSON.stringify({ decision, adminNote }) }),
+    withBackendFallback(
+      () => apiRequest(`/api/admin/claims/${id}/review`, { method: 'PATCH', body: JSON.stringify({ decision, adminNote }) }),
+      () => fsShops.adminReviewClaim(id, decision, adminNote)
+    ),
   adminSetBusinessStatus: (id, status) =>
-    apiRequest(`/api/admin/businesses/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+    withBackendFallback(
+      () => apiRequest(`/api/admin/businesses/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+      () => fsShops.adminSetBusinessStatus(id, status)
+    ),
 };
